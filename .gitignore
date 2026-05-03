@@ -1,0 +1,10 @@
+node_modules/
+playwright-report/
+test-results/
+
+# Custom project output folders
+reports/playwright-html/
+artifacts/test-results/
+artifacts/screenshots/
+artifacts/videos/
+artifacts/traces/
