@@ -8,6 +8,7 @@
     "test:qa": "cross-env TEST_ENV=qa playwright test",
     "test:staging": "cross-env TEST_ENV=staging playwright test",
     "test:prod": "cross-env TEST_ENV=prod playwright test",
+    "lint": "tsc --noEmit",
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "report": "playwright show-report reports/playwright-html"

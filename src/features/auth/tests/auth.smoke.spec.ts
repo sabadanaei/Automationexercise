@@ -1,4 +1,4 @@
-import { test } from "@playwright/test";
+import { test } from "../../../fixtures/fixtures";
 import { AuthPage } from "../pages/AuthPage";
 
 test.describe("Auth feature", () => {

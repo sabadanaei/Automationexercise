@@ -1,14 +1,18 @@
-import { expect, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expectVisible } from "../../../core/assertions/uiAssertions";
+import { BasePage } from "../../../core/base/BasePage";
 import { authSelectors } from "../selectors/auth.selectors";
 
-export class AuthPage {
-  constructor(private readonly page: Page) {}
+export class AuthPage extends BasePage {
+  constructor(page: Page) {
+    super(page);
+  }
 
   async open(): Promise<void> {
-    await this.page.goto("/login");
+    await this.navigate("/login");
   }
 
   async verifyLoginViewLoaded(): Promise<void> {
-    await expect(this.page.locator(authSelectors.loginFormTitle)).toBeVisible();
+    await expectVisible(this.page, authSelectors.loginFormTitle);
   }
 }

@@ -19,9 +19,10 @@ export default defineConfig({
   use: {
     baseURL: envConfig.baseUrl,
     headless: true,
+    // Keep artifacts only for failures.
     screenshot: "only-on-failure",
-    video: "retain-on-failure",
     trace: "retain-on-failure",
+    // video: "retain-on-failure",
     actionTimeout: 15 * 1000,
     navigationTimeout: 30 * 1000,
   },

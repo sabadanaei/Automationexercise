@@ -21,12 +21,14 @@ Example:
 
 Shared/support folders:
 - `config` - environment and runtime config
+- `src/core` - shared abstractions (base pages, assertions, shared test data)
 - `fixtures` - reusable test fixtures
 - `data` - input/generated data
 - `utils` - helper utilities
 - `reports` - HTML and other reports
 - `artifacts` - run artifacts (screenshots/videos/traces)
 - `.github/workflows` - CI pipeline files
+- `docs` - project strategy and conventions
 
 ## Playwright Setup
 
@@ -60,3 +62,9 @@ Environment selection uses `TEST_ENV` and loads the matching `.env.*` file from 
 
 - Node typings are included via `@types/node` for config files using `process.env`.
 - `tsconfig.json` includes `"types": ["node", "@playwright/test"]`.
+
+## Docs
+
+- `docs/test-strategy.md`
+- `docs/environments.md`
+- `docs/selectors-guidelines.md`
