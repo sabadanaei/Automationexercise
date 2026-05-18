@@ -10,9 +10,5 @@
     "skipLibCheck": true,
     "baseUrl": "."
   },
-  "include": [
-    "src/**/*.ts",
-    "config/**/*.ts",
-    "playwright.config.ts"
-  ]
+  "include": ["src/**/*.ts", "config/**/*.ts", "bdd/**/*.ts", "playwright.config.ts"]
 }

@@ -1,0 +1,25 @@
+---
+description: Before git push, verify sabadanaei remote and that README matches the repo
+alwaysApply: true
+---
+
+# Pre-push checks (remote + README)
+
+Before running **`git push`**, creating a PR that implies a push, or telling the user it is safe to push:
+
+## 1. Git remote owner (`sabadanaei`)
+
+1. **Confirm the target remote** — usually `origin`; use another remote only if the user names it explicitly.
+2. **Read the remote URL** — e.g. `git remote get-url origin` or `git remote -v`.
+3. **Require ownership by `sabadanaei`** — the URL must point at that GitHub user/org:
+   - `https://github.com/sabadanaei/...`
+   - `git@github.com:sabadanaei/...` (SSH)
+4. **If the URL does not match** — do **not** push. State the actual remote URL and ask the user to fix it or confirm before pushing.
+
+## 2. README vs latest changes
+
+1. **Review `README.md` against the current tree and behavior** — folder layout, npm scripts, Playwright config (test dir, reporters, artifacts), CI workflow, env files, and anything else a newcomer needs to run tests.
+2. If the branch **introduced or moved** structure, scripts, docs, or CI behavior, **update `README.md` in the same change set** before push (or call out clearly what is still missing if the user declined doc updates).
+3. **If `README.md` is stale** — propose or apply edits so it stays accurate; do not push while the README contradicts the repo.
+
+This applies to **all** branches when pushing to GitHub.

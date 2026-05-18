@@ -1,3 +1,8 @@
+---
+description: QA automation framework conventions — Playwright, BDD, architecture, portfolio standards
+alwaysApply: true
+---
+
 # Automation Framework Project Rules
 
 ## Project Purpose
@@ -74,6 +79,7 @@ The project should always remain professional, readable, maintainable, and GitHu
 - Each test should validate one primary behavior.
 - Test titles must clearly describe the expected behavior.
 - Avoid unnecessary UI actions that increase test instability.
+- Third-party **promo / ad modals** (e.g. sponsored overlays with **Close** vs **Open**) must be treated as ads: dismiss with **Close**, never drive tests through promo CTAs. This is handled alongside consent overlays via `registerConsentDismissHandlers` in `src/core/consent/registerConsentDismissHandlers.ts` (registered from `bdd/support/hooks.ts` and `src/fixtures/fixtures.ts`). Any new code path that creates a `Page` without those hooks should register the same helper.
 
 ---
 

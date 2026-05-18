@@ -16,10 +16,9 @@ async function clickIfBlocking(overlay: Locator): Promise<void> {
 }
 
 /**
- * Registers Playwright locator handlers so consent / cookie overlays that block
- * pointer events are dismissed automatically whenever they interfere with actions.
- *
- * Intended for flaky third-party CMPs that can appear on any navigation.
+ * Registers Playwright locator handlers so blocking overlays are dismissed when they
+ * intercept actions: cookie/consent CMPs (Accept/Consent/etc.) and third‑party promo
+ * modals where **Close** should win over ad CTAs like **Open**.
  */
 export async function registerConsentDismissHandlers(page: Page): Promise<void> {
   const overlayRoot = page
@@ -41,6 +40,16 @@ export async function registerConsentDismissHandlers(page: Page): Promise<void> 
       clickIfBlocking,
     );
   }
+
+  await page.addLocatorHandler(
+    overlayRoot.getByRole("button", { name: /^Close$/i }),
+    clickIfBlocking,
+  );
+
+  await page.addLocatorHandler(
+    overlayRoot.getByRole("link", { name: /^Close$/i }),
+    clickIfBlocking,
+  );
 
   /**
    * Some CMPs sit in cross-origin frames; scoped dialog locators miss them.
