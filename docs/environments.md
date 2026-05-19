@@ -23,5 +23,9 @@ Environment selection is controlled by the `TEST_ENV` variable.
 
 ## CI Recommendation
 
-- Keep CI on `qa` by default for stable, repeatable checks.
-- Reserve `staging`/`prod` runs for dedicated workflows or scheduled jobs.
+The default GitHub workflow (`.github/workflows/ci.yml`) currently runs **TypeScript lint only** — no UI tests against deployed environments yet.
+
+When you add Playwright (or API) jobs back to Actions:
+
+- Prefer `qa` for stable, repeatable checks.
+- Reserve `staging`/`prod` for dedicated workflows or scheduled jobs.

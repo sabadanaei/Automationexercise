@@ -33,7 +33,7 @@ Shared/support folders:
 - `src/fixtures` — Playwright fixture extensions (e.g. consent/cookie handling)
 - `reports` — HTML and other reports (`reports/playwright-html` after a run)
 - `artifacts` — run artifacts (screenshots/traces under `artifacts/test-results`)
-- `.github/workflows` — CI pipeline files
+- `.github/workflows/ci.yml` — GitHub Actions (lint-only for now)
 - `docs` — project strategy and conventions
 
 ## Playwright Setup
@@ -42,7 +42,7 @@ Shared/support folders:
   - `testDir`: `./src/features`, `testMatch`: `**/*.spec.ts`
   - `baseURL` from `config/environment.ts` / `BASE_URL` / `TEST_ENV`
   - browsers: Chromium, Firefox, WebKit (local runs)
-  - retries: 2 and 1 worker on CI; no retries locally unless you change config
+  - when `process.env.CI` is set: `retries: 2` and `workers: 1` (otherwise no retries); useful if you run Playwright inside a CI runner
   - reports in `reports/playwright-html`
   - test artifacts in `artifacts/test-results`
 - Specs live under `src/features/**/tests/*.spec.ts`
@@ -89,8 +89,8 @@ Environment selection uses `TEST_ENV` and loads the matching `.env.*` file via `
 
 ## CI (GitHub Actions)
 
-- Workflow: `.github/workflows/playwright.yml` on `push` / `pull_request` to `main`.
-- Installs Chromium only, runs `npm run lint` and `npm run test:qa -- --project=chromium`, uploads HTML report and `artifacts/test-results`.
+- **Workflow:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on **`push`** and **`pull_request`** targeting `main`.
+- **Job:** `lint` installs dependencies (`npm ci`) then runs **`npm run lint`** (TypeScript `tsc --noEmit`). **Playwright E2E tests are not run in GitHub Actions** — use `npm test`, `npm run test:qa`, or `npm run test:bdd` locally.
 
 ## TypeScript Notes
 
