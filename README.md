@@ -102,3 +102,4 @@ Environment selection uses `TEST_ENV` and loads the matching `.env.*` file via `
 - `docs/test-strategy.md`
 - `docs/environments.md`
 - `docs/selectors-guidelines.md`
+- `docs/auth-storefront-edge-cases.md` — observed login/signup behaviors on the live storefront (for QA scenarios and stable assertions)
