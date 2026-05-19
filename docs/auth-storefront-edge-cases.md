@@ -1,5 +1,7 @@
 # Auth storefront edge cases (manual exploration)
 
+_Sync note: last captured from a hands-on pass on the live storefront (2026-05)._
+
 Observed on **https://automationexercise.com** during interactive browser testing. Use this when extending Gherkin/Playwright coverage or debugging flaky auth flows.
 
 ## Login (`/login`)
